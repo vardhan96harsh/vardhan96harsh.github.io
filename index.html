@@ -3,19 +3,438 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arrow Escape: Animal Rescue</title>
+  <title>Arrow Escape: Animal Rescue — Official Developer Page</title>
+  <meta name="description" content="Arrow Escape: Animal Rescue is a clean, relaxing puzzle game where you clear tangled arrow paths and rescue trapped animals." />
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 48px auto; padding: 0 20px; line-height: 1.6; color: #1e293b; }
-    a { color: #4355f5; }
+    :root {
+      --bg: #f6f8fc;
+      --bg-accent: #eef2fc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --primary: #4355f5;
+      --primary-dark: #3546de;
+      --emerald: #10b981;
+      --emerald-bg: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-bg: #fffbeb;
+      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, #e4eafe 0%, transparent 38%),
+        radial-gradient(circle at 88% 16%, #eceeff 0%, transparent 40%),
+        var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #6373ff);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 22px rgba(67, 85, 245, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-link {
+      text-decoration: none;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .pill-link:hover {
+      border-color: #cbd5e1;
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-accent);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 999px;
+      box-shadow: 0 12px 24px rgba(67, 85, 245, 0.28);
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .meta-strip {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--subtle);
+    }
+
+    .meta-strip code {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.84rem;
+    }
+
+    /* Visual Board Preview Card */
+    .board-card {
+      background: linear-gradient(160deg, #f8faff 0%, #eef2fc 100%);
+      border: 1px solid #dbe2fa;
+      border-radius: 24px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .board-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 62px);
+      gap: 10px;
+    }
+
+    .cell {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .cell.arrow { color: #0f172a; }
+    .cell.rainbow {
+      background: linear-gradient(135deg, #4355f5, #ec4899, #f59e0b);
+      color: #ffffff;
+      border: none;
+    }
+    .cell.animal {
+      background: var(--emerald-bg);
+      border-color: #a7f3d0;
+    }
+
+    /* Features Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+    }
+
+    .icon-blue { background: var(--bg-accent); color: var(--primary); }
+    .icon-green { background: var(--emerald-bg); color: var(--emerald); }
+    .icon-amber { background: var(--amber-bg); color: var(--amber); }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Compliance / Support Footer Card */
+    .trust-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .trust-card h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+    }
+
+    .trust-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .trust-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--subtle);
+    }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding: 26px 22px; }
+      .grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <h1>Arrow Escape: Animal Rescue</h1>
-  <p>Official developer page for <strong>Arrow Escape</strong> (<code>com.harshvardhan.arrowescape</code>).</p>
-  <ul>
-    <li><a href="https://sites.google.com/view/arrow-escape-privacy-/home">Privacy Policy</a></li>
-    <li>Support: <a href="mailto:harshvardhansuryawanshi373@gmail.com">harshvardhansuryawanshi373@gmail.com</a></li>
-    <li><a href="/app-ads.txt">app-ads.txt</a></li>
-  </ul>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Arrow Escape: Animal Rescue</span>
+      </a>
+      <nav class="nav-links" aria-label="Links">
+        <a class="pill-link" href="https://sites.google.com/view/arrow-escape-privacy-/home" target="_blank" rel="noopener">Privacy Policy</a>
+        <a class="pill-link" href="mailto:harshvardhansuryawanshi373@gmail.com">Support</a>
+        <a class="pill-link" href="/app-ads.txt">app-ads.txt</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="badge"><span class="dot"></span> Available on Android</div>
+        <h1>Clear the Paths.<br />Rescue Every Animal.</h1>
+        <p class="subtitle">
+          Arrow Escape is a calm, tactile logic puzzle game. Tap directional arrows in the right order to untangle the board, unlock blocked enclosures, and set trapped animals free.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.harshvardhan.arrowescape" target="_blank" rel="noopener">
+            <span>Get it on Google Play</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn-secondary" href="https://sites.google.com/view/arrow-escape-privacy-/home" target="_blank" rel="noopener">
+            Privacy Policy
+          </a>
+        </div>
+        <div class="meta-strip">
+          <span>Package: <code>com.harshvardhan.arrowescape</code></span>
+          <span>100+ Hand-Validated Levels</span>
+        </div>
+      </div>
+
+      <div class="board-card" aria-hidden="true">
+        <div class="board-pill">ANIMALS RESCUED: 1 / 2</div>
+        <div class="mini-grid">
+          <div class="cell arrow">→</div>
+          <div class="cell animal">🦁</div>
+          <div class="cell arrow">↓</div>
+          <div class="cell arrow">↑</div>
+          <div class="cell rainbow">★</div>
+          <div class="cell arrow">←</div>
+          <div class="cell arrow">←</div>
+          <div class="cell animal">🐼</div>
+          <div class="cell arrow">→</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Game highlights">
+      <article class="card">
+        <div class="icon-box icon-blue">🧭</div>
+        <h2>Pure Logic Puzzles</h2>
+        <p>Every stage is solver-verified from Easy to Expert with smart hints and clean tap-or-pan board controls.</p>
+      </article>
+      <article class="card">
+        <div class="icon-box icon-green">🐾</div>
+        <h2>Animal Rescue Stages</h2>
+        <p>Free lions, tigers, elephants, pandas, foxes, and rabbits by clearing the exact arrows locking them in.</p>
+      </article>
+      <article class="card">
+        <div class="icon-box icon-amber">📅</div>
+        <h2>Daily Challenges</h2>
+        <p>Play a fresh puzzle every day, build your monthly completion streak, and earn coins &amp; stars.</p>
+      </article>
+    </section>
+
+    <section class="trust-card">
+      <div>
+        <h3>Developer &amp; Privacy Information</h3>
+        <p>Need help or have privacy questions? Contact support or inspect our authorized seller record.</p>
+      </div>
+      <div class="trust-actions">
+        <a class="btn-secondary" href="mailto:harshvardhansuryawanshi373@gmail.com">harshvardhansuryawanshi373@gmail.com</a>
+        <a class="btn-secondary" href="/app-ads.txt">View app-ads.txt</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © 2026 Harshvardhan Suryawanshi · Arrow Escape: Animal Rescue
+    </footer>
+  </div>
 </body>
 </html>
