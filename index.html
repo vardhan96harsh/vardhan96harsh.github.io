@@ -1,440 +1,340 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arrow Escape: Animal Rescue — Official Developer Page</title>
-  <meta name="description" content="Arrow Escape: Animal Rescue is a clean, relaxing puzzle game where you clear tangled arrow paths and rescue trapped animals." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arrow Escape: Animal Rescue</title>
+  <meta name="description" content="Untangle arrow paths and rescue trapped animals in Arrow Escape, a relaxing logic puzzle for Android.">
+  <meta name="theme-color" content="#f6f3ed">
   <style>
     :root {
-      --bg: #f6f8fc;
-      --bg-accent: #eef2fc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --subtle: #64748b;
-      --primary: #4355f5;
-      --primary-dark: #3546de;
-      --emerald: #10b981;
-      --emerald-bg: #ecfdf5;
-      --amber: #f59e0b;
-      --amber-bg: #fffbeb;
-      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      color-scheme: light;
+      --paper: #f6f3ed;
+      --ink: #201e1b;
+      --muted: #615950;
+      --accent: #9f3d22;
+      --rule: #d8d0c5;
     }
 
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 12% 8%, #e4eafe 0%, transparent 38%),
-        radial-gradient(circle at 88% 16%, #eceeff 0%, transparent 40%),
-        var(--bg);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    h1, h2, p, figure { margin: 0; }
+    a { color: inherit; text-underline-offset: .23em; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+    .topbar, .footer, .support, .actions, nav {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px;
     }
+    .topbar, .footer, .support { justify-content: space-between; }
+    .topbar { padding-block: 22px; border-bottom: 1px solid var(--rule); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; text-decoration: none; }
+    .mark { color: var(--accent); font-size: 1.35rem; }
+    nav, .footer { font-size: .875rem; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 28px 20px 64px;
-    }
-
-    /* Header */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 1.08rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), #6373ff);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 10px 22px rgba(67, 85, 245, 0.28);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pill-link {
-      text-decoration: none;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.18s ease;
-    }
-
-    .pill-link:hover {
-      border-color: #cbd5e1;
-      color: var(--primary);
-      transform: translateY(-1px);
-    }
-
-    /* Hero */
     .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      padding: 36px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
       align-items: center;
-      margin-bottom: 24px;
+      gap: clamp(30px, 7vw, 106px);
+      padding-block: clamp(40px, 7vw, 90px);
+    }
+    .game-name, .levels, .progress { font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+    .game-name { color: var(--accent); font-weight: 750; margin-bottom: 18px; }
+    h1 { font: 400 clamp(3.15rem, 7.4vw, 7rem)/.94 Georgia, serif; letter-spacing: -.075em; }
+    h1 span { display: block; font-style: italic; color: var(--accent); }
+    .intro { max-width: 36ch; color: var(--muted); margin-block: 25px; }
+    .button { background: var(--ink); color: white; text-decoration: none; padding: 12px 17px; }
+    .button span { margin-left: .45em; }
+    .button:hover { background: var(--accent); }
+    .demo-link { font-size: .9rem; }
+    .levels { color: var(--muted); margin-top: 20px; }
+
+    .preview { background: #fff; border: 1px solid var(--rule); padding: clamp(17px, 3vw, 28px); }
+    .preview figcaption {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px;
+      font-weight: 700; padding-bottom: 12px; border-bottom: 1px solid var(--rule);
+    }
+    .progress { color: var(--accent); }
+    .board { display: block; width: min(100%, 275px); height: auto; margin: 8px auto 16px; }
+    .hud { min-height: 3em; margin-top: 10px; color: var(--muted); font-size: .84rem; }
+    .routes { fill: none; stroke: #201e1b; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .routes path { cursor: pointer; }
+    .routes path:focus-visible, .routes path.is-hint { stroke: var(--accent); stroke-width: 4; }
+    .routes path.is-blocked { stroke: #b00035; stroke-width: 3.5; }
+    .routes path.is-cleared { visibility: hidden; }
+    #fox { transition: opacity .25s ease; }
+    #fox.is-rescued { opacity: 0; }
+    .tools { display: flex; gap: 8px 20px; flex-wrap: wrap; border-top: 1px solid var(--rule); padding-top: 12px; }
+    .tools button {
+      border: 0; background: transparent; color: var(--ink); cursor: pointer;
+      font: 650 .84rem/1.4 system-ui, sans-serif; padding: 7px 2px;
+    }
+    .tools button:hover { color: var(--accent); text-decoration: underline; }
+
+    .features {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-block: 1px solid var(--rule);
+    }
+    .feature { padding: 22px clamp(14px, 3vw, 32px); }
+    .feature:first-child { padding-left: 0; }
+    .feature + .feature { border-left: 1px solid var(--rule); }
+    h2 { font: 400 1.35rem/1.2 Georgia, serif; }
+    .feature p, .support p { color: var(--muted); margin-top: 6px; font-size: .9rem; }
+    .support { padding-block: 24px; border-bottom: 1px solid var(--rule); }
+    .footer { padding-block: 20px 30px; color: var(--muted); }
+
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 36px); }
+      .hero { grid-template-columns: 1fr; }
+      .preview { width: min(100%, 450px); }
+      .features { grid-template-columns: 1fr; }
+      .feature { padding-inline: 0; }
+      .feature + .feature { border-left: 0; border-top: 1px solid var(--rule); }
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-accent);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 7px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-    }
-
-    .subtitle {
-      margin: 0 0 24px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--primary);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 13px 22px;
-      border-radius: 999px;
-      box-shadow: 0 12px 24px rgba(67, 85, 245, 0.28);
-      transition: all 0.18s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      padding: 13px 20px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      transition: all 0.18s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: #cbd5e1;
-      transform: translateY(-1px);
-    }
-
-    .meta-strip {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-      color: var(--subtle);
-    }
-
-    .meta-strip code {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 0.84rem;
-    }
-
-    /* Visual Board Preview Card */
-    .board-card {
-      background: linear-gradient(160deg, #f8faff 0%, #eef2fc 100%);
-      border: 1px solid #dbe2fa;
-      border-radius: 24px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .board-pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .mini-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 62px);
-      gap: 10px;
-    }
-
-    .cell {
-      width: 62px;
-      height: 62px;
-      border-radius: 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-size: 1.45rem;
-      font-weight: 800;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
-    }
-
-    .cell.arrow { color: #0f172a; }
-    .cell.rainbow {
-      background: linear-gradient(135deg, #4355f5, #ec4899, #f59e0b);
-      color: #ffffff;
-      border: none;
-    }
-    .cell.animal {
-      background: var(--emerald-bg);
-      border-color: #a7f3d0;
-    }
-
-    /* Features Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
-    }
-
-    .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      margin-bottom: 14px;
-    }
-
-    .icon-blue { background: var(--bg-accent); color: var(--primary); }
-    .icon-green { background: var(--emerald-bg); color: var(--emerald); }
-    .icon-amber { background: var(--amber-bg); color: var(--amber); }
-
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 1.1rem;
-      letter-spacing: -0.01em;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    /* Compliance / Support Footer Card */
-    .trust-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 26px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .trust-card h3 {
-      margin: 0 0 4px;
-      font-size: 1.05rem;
-    }
-
-    .trust-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    .trust-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .footer {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--subtle);
-    }
-
-    @media (max-width: 800px) {
-      .hero { grid-template-columns: 1fr; padding: 26px 22px; }
-      .grid { grid-template-columns: 1fr; }
+    @media (prefers-reduced-motion: reduce) { #fox { transition: none; } }
+    .guide, .faq { padding-block: clamp(30px, 5vw, 62px); }
+    .guide { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 22px 60px; }
+    .section-title { font-size: clamp(2rem, 4vw, 3.45rem); letter-spacing: -.045em; }
+    .guide-intro p, .faq p { color: var(--muted); margin: 10px 0 16px; }
+    .steps { margin: 0; padding-inline-start: 1.75rem; }
+    .steps li { padding: 0 0 13px 7px; }
+    .steps li + li { border-top: 1px solid var(--rule); padding-top: 13px; }
+    .steps li::marker { color: var(--accent); font-weight: 750; }
+    .steps p { margin-top: 3px; color: var(--muted); }
+    .faq { max-width: 780px; }
+    .faq h2 { margin-bottom: 18px; }
+    .faq details { border-top: 1px solid var(--rule); }
+    .faq details:last-child { border-bottom: 1px solid var(--rule); }
+    .faq summary { font-weight: 700; cursor: pointer; padding-block: 14px; }
+    .faq summary::marker { color: var(--accent); }
+    .faq summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .faq details p { margin: 0 0 15px; }
+    @media (max-width: 760px) {
+      .guide { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <a class="brand" href="/">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <header class="wrap topbar">
+    <a class="brand" href="./">
+      <span class="mark" aria-hidden="true">↗</span>
+      Arrow Escape
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#how-to-play">How to play</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://sites.google.com/view/arrow-escape-privacy-/home">Privacy Policy</a>
+      <a href="#support">Support</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="game-name">Arrow Escape · Animal Rescue</p>
+        <h1 id="hero-title">Clear a path. <span>Set them free.</span></h1>
+        <p class="intro">Tap arrows in the right order to untangle the board and free trapped animals in this relaxing logic puzzle.</p>
+        <div class="actions">
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.harshvardhan.arrowescape">Get it on Google Play <span aria-hidden="true">↗</span></a>
+          <a class="demo-link" href="#demo">Try the puzzle</a>
+        </div>
+        <p class="levels">100+ hand-validated levels · Android</p>
+      </div>
+
+      <figure class="preview" id="demo">
+        <figcaption>
+          <span>Fox rescue</span>
+          <span class="progress" id="remaining">18 arrows</span>
+        </figcaption>
+        <div class="screen">
+          <p class="hud" id="puzzle-status" aria-live="polite">Tap an arrow with a clear exit.</p>
+          <svg class="board" viewBox="0 0 220 246" role="group" aria-labelledby="board-title board-desc">
+            <title id="board-title">Fox rescue board</title>
+            <desc id="board-desc">A maze of black arrows around a fox. Select an arrow whose tip faces a clear exit.</desc>
+            <defs>
+              <marker id="arrow-tip" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0 0L8 4 0 8Z" fill="#1c1b20"/>
+              </marker>
+            </defs>
+            <g class="routes" marker-end="url(#arrow-tip)">
+              <path d="M15 61V17H55V8H91" tabindex="0" role="button" aria-label="Arrow 1" data-blockers=""/>
+              <path d="M116 28H106V16H76V30H25V58" tabindex="0" role="button" aria-label="Arrow 2" data-blockers="4 6 11 12 13"/>
+              <path d="M35 58V41H55V52H92V40H139V17H127" tabindex="0" role="button" aria-label="Arrow 3" data-blockers="0 1"/>
+              <path d="M151 14H202V26H172V40H159V51H205" tabindex="0" role="button" aria-label="Arrow 4" data-blockers=""/>
+              <path d="M9 88H42V68H80V59H118V49H150V63H174V72H207" tabindex="0" role="button" aria-label="Arrow 5" data-blockers=""/>
+              <path d="M204 87H184V97H200V110H210" tabindex="0" role="button" aria-label="Arrow 6" data-blockers=""/>
+              <path d="M145 90H166V79H136V69H103V80H57V99H20" tabindex="0" role="button" aria-label="Arrow 7" data-blockers=""/>
+              <path d="M91 106H62V156H163V102H135V89H80" tabindex="0" role="button" aria-label="Arrow 8" data-blockers="6"/>
+              <path d="M72 143V117H88V105H128V113H144V144H105V152H152" tabindex="0" role="button" aria-label="Arrow 9" data-blockers="7 10 13"/>
+              <path d="M173 104V122H195V135H208" tabindex="0" role="button" aria-label="Arrow 10" data-blockers=""/>
+              <path d="M209 147H186V164H202V174H210" tabindex="0" role="button" aria-label="Arrow 11" data-blockers=""/>
+              <path d="M10 111H29V126H49V171H85V164H116V172H154V163H171" tabindex="0" role="button" aria-label="Arrow 12" data-blockers="10 13"/>
+              <path d="M11 138H18V156H34V212H49V192H72V182H104" tabindex="0" role="button" aria-label="Arrow 13" data-blockers="13"/>
+              <path d="M10 173V227H62V208H85V197H117V186H159V177H176V150H189" tabindex="0" role="button" aria-label="Arrow 14" data-blockers=""/>
+              <path d="M75 235V223H104V211H134V199H170V190H206" tabindex="0" role="button" aria-label="Arrow 15" data-blockers=""/>
+              <path d="M89 235H145V219H158V230H190V214H208" tabindex="0" role="button" aria-label="Arrow 16" data-blockers=""/>
+              <path d="M115 222H132V210H153" tabindex="0" role="button" aria-label="Arrow 17" data-blockers=""/>
+              <path d="M172 204H195V201H210" tabindex="0" role="button" aria-label="Arrow 18" data-blockers=""/>
+            </g>
+            <g id="fox" transform="translate(91 114) scale(.66)">
+              <path d="M3 2L15 12Q24 9 33 12L45 2 44 21 47 29Q38 33 24 43Q10 33 1 29L4 21Z" fill="#e98752"/>
+              <path d="M2 28Q13 20 24 33Q35 20 46 28Q36 36 24 43Q12 36 2 28Z" fill="#ffecd6"/>
+              <path d="M14 23h3m14 0h3m-12 9h4" stroke="#30222c" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
           </svg>
-        </span>
-        <span>Arrow Escape: Animal Rescue</span>
-      </a>
-      <nav class="nav-links" aria-label="Links">
-        <a class="pill-link" href="https://sites.google.com/view/arrow-escape-privacy-/home" target="_blank" rel="noopener">Privacy Policy</a>
-        <a class="pill-link" href="mailto:harshvardhansuryawanshi373@gmail.com">Support</a>
-        <a class="pill-link" href="/app-ads.txt">app-ads.txt</a>
-      </nav>
-    </header>
+          <div class="tools">
+            <button type="button" id="hint">Show hint</button>
+            <button type="button" id="reset">Reset puzzle</button>
+          </div>
+        </div>
+      </figure>
+    </section>
 
-    <section class="hero">
+    <section class="guide" id="how-to-play" aria-labelledby="how-to-play-title">
+      <div class="guide-intro">
+        <h2 class="section-title" id="how-to-play-title">How to play</h2>
+        <p>The arrowhead tells you which way an arrow leaves the board. Start by looking for a clear route from the tip to the edge.</p>
+        <a href="#demo">Practice on the fox rescue board ↑</a>
+      </div>
+      <ol class="steps">
+        <li><strong>Find an open exit</strong><p>Follow the arrowhead’s direction. If another path is in front of it, clear that path first.</p></li>
+        <li><strong>Clear one arrow at a time</strong><p>Tap a clear arrow to remove it. Each move can open a new exit for another arrow.</p></li>
+        <li><strong>Free the animal</strong><p>Keep going until the last arrow is gone. Use a hint if you get stuck, or reset the demo for another try.</p></li>
+      </ol>
+    </section>
+
+    <section class="features" aria-label="Game highlights">
+      <article class="feature">
+        <h2>Logic puzzles</h2>
+        <p>Explore 100+ hand-validated levels, from Easy to Expert. Early puzzles help you spot clear exits, while harder boards ask you to plan the order of several moves.</p>
+      </article>
+      <article class="feature">
+        <h2>Animal rescues</h2>
+        <p>Clear the arrows around trapped foxes, lions, pandas and other animals. Each rescue gives you a reason to untangle the entire board.</p>
+      </article>
+      <article class="feature">
+        <h2>Daily challenges</h2>
+        <p>Return for a fresh puzzle each day. Complete challenges to build your streak and earn coins and stars.</p>
+      </article>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">Frequently asked questions</h2>
+      <details>
+        <summary>Why won’t an arrow move?</summary>
+        <p>Another arrow is blocking the route ahead of its tip. Find an arrow with a clear exit, remove it, and check which paths open up.</p>
+      </details>
+      <details>
+        <summary>Can I try a puzzle before downloading?</summary>
+        <p>Yes. The fox rescue above is a playable 18-arrow puzzle. You can use a mouse, tap on a touchscreen, or press Tab to select an arrow and Enter to move it.</p>
+      </details>
+      <details>
+        <summary>How do hints work in the demo?</summary>
+        <p>Select “Show hint” to highlight an arrow you can clear next. You choose whether to move it. “Reset puzzle” brings back all the arrows.</p>
+      </details>
+      <details>
+        <summary>Where can I get the full game?</summary>
+        <p>Use the Google Play button at the top of the page to open the Android listing.</p>
+      </details>
+    </section>
+
+    <section class="support" id="support" aria-labelledby="support-title">
       <div>
-        <div class="badge"><span class="dot"></span> Available on Android</div>
-        <h1>Clear the Paths.<br />Rescue Every Animal.</h1>
-        <p class="subtitle">
-          Arrow Escape is a calm, tactile logic puzzle game. Tap directional arrows in the right order to untangle the board, unlock blocked enclosures, and set trapped animals free.
-        </p>
-        <div class="cta-row">
-          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.harshvardhan.arrowescape" target="_blank" rel="noopener">
-            <span>Get it on Google Play</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a class="btn-secondary" href="https://sites.google.com/view/arrow-escape-privacy-/home" target="_blank" rel="noopener">
-            Privacy Policy
-          </a>
-        </div>
-        <div class="meta-strip">
-          <span>Package: <code>com.harshvardhan.arrowescape</code></span>
-          <span>100+ Hand-Validated Levels</span>
-        </div>
+        <h2 id="support-title">Need help with the game?</h2>
+        <p>Send us a question or report an issue.</p>
       </div>
-
-      <div class="board-card" aria-hidden="true">
-        <div class="board-pill">ANIMALS RESCUED: 1 / 2</div>
-        <div class="mini-grid">
-          <div class="cell arrow">→</div>
-          <div class="cell animal">🦁</div>
-          <div class="cell arrow">↓</div>
-          <div class="cell arrow">↑</div>
-          <div class="cell rainbow">★</div>
-          <div class="cell arrow">←</div>
-          <div class="cell arrow">←</div>
-          <div class="cell animal">🐼</div>
-          <div class="cell arrow">→</div>
-        </div>
-      </div>
+      <a class="text-link" href="mailto:harshvardhansuryawanshi373@gmail.com">Email support</a>
     </section>
+  </main>
 
-    <section class="grid" aria-label="Game highlights">
-      <article class="card">
-        <div class="icon-box icon-blue">🧭</div>
-        <h2>Pure Logic Puzzles</h2>
-        <p>Every stage is solver-verified from Easy to Expert with smart hints and clean tap-or-pan board controls.</p>
-      </article>
-      <article class="card">
-        <div class="icon-box icon-green">🐾</div>
-        <h2>Animal Rescue Stages</h2>
-        <p>Free lions, tigers, elephants, pandas, foxes, and rabbits by clearing the exact arrows locking them in.</p>
-      </article>
-      <article class="card">
-        <div class="icon-box icon-amber">📅</div>
-        <h2>Daily Challenges</h2>
-        <p>Play a fresh puzzle every day, build your monthly completion streak, and earn coins &amp; stars.</p>
-      </article>
-    </section>
+  <footer class="wrap footer">
+    <span>© 2026 Harshvardhan Suryawanshi</span>
+    <a class="text-link" href="/app-ads.txt">app-ads.txt</a>
+  </footer>
+  <script>
+    const arrows = [...document.querySelectorAll('.routes path')];
+    const status = document.querySelector('#puzzle-status');
+    const remaining = document.querySelector('#remaining');
+    const fox = document.querySelector('#fox');
+    const hint = document.querySelector('#hint');
+    const reset = document.querySelector('#reset');
+    const blockers = arrows.map(arrow => arrow.dataset.blockers.split(' ').filter(Boolean).map(Number));
+    const cleared = new Set();
 
-    <section class="trust-card">
-      <div>
-        <h3>Developer &amp; Privacy Information</h3>
-        <p>Need help or have privacy questions? Contact support or inspect our authorized seller record.</p>
-      </div>
-      <div class="trust-actions">
-        <a class="btn-secondary" href="mailto:harshvardhansuryawanshi373@gmail.com">harshvardhansuryawanshi373@gmail.com</a>
-        <a class="btn-secondary" href="/app-ads.txt">View app-ads.txt</a>
-      </div>
-    </section>
+    function canExit(index) {
+      return blockers[index].every(blocker => cleared.has(blocker));
+    }
 
-    <footer class="footer">
-      © 2026 Harshvardhan Suryawanshi · Arrow Escape: Animal Rescue
-    </footer>
-  </div>
+    function clearFeedback() {
+      arrows.forEach(arrow => arrow.classList.remove('is-hint', 'is-blocked'));
+    }
+
+    function updateCount() {
+      const count = arrows.length - cleared.size;
+      remaining.textContent = count ? `${count} ${count === 1 ? 'arrow' : 'arrows'}` : 'Fox rescued';
+    }
+
+    function move(index) {
+      if (cleared.has(index)) return;
+      clearFeedback();
+      if (!canExit(index)) {
+        arrows[index].classList.add('is-blocked');
+        status.textContent = 'That exit is blocked. Try another arrow.';
+        return;
+      }
+
+      cleared.add(index);
+      const arrow = arrows[index];
+      const hadFocus = document.activeElement === arrow;
+      arrow.classList.add('is-cleared');
+      arrow.setAttribute('tabindex', '-1');
+      arrow.setAttribute('aria-hidden', 'true');
+      updateCount();
+
+      const next = arrows.find((_, position) => !cleared.has(position) && canExit(position));
+      if (!next) {
+        fox.classList.add('is-rescued');
+        status.textContent = 'Fox rescued! You cleared every arrow.';
+      } else {
+        status.textContent = 'Path cleared. Find the next open exit.';
+      }
+      if (hadFocus) (next || reset).focus();
+    }
+
+    arrows.forEach((arrow, index) => {
+      arrow.addEventListener('click', () => move(index));
+      arrow.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          move(index);
+        }
+      });
+    });
+
+    hint.addEventListener('click', () => {
+      clearFeedback();
+      const next = arrows.findIndex((_, index) => !cleared.has(index) && canExit(index));
+      if (next === -1) return;
+      arrows[next].classList.add('is-hint');
+      arrows[next].focus();
+      status.textContent = 'The highlighted arrow has a clear exit.';
+    });
+
+    reset.addEventListener('click', () => {
+      cleared.clear();
+      clearFeedback();
+      arrows.forEach(arrow => {
+        arrow.classList.remove('is-cleared');
+        arrow.setAttribute('tabindex', '0');
+        arrow.removeAttribute('aria-hidden');
+      });
+      fox.classList.remove('is-rescued');
+      status.textContent = 'Tap an arrow with a clear exit.';
+      updateCount();
+    });
+  </script>
 </body>
 </html>
